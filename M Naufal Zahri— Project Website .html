@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Senja — Project Website</title>
+  <style>
+
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-alt: #f3ede4;
+  --text: #2c1e16;
+  --text-muted: #6b574b;
+  --border: #e5dccf;
+  --primary: #8b4513;
+  --primary-hover: #6f360e;
+  --primary-soft: rgba(139, 69, 19, 0.12);
+  --accent: #d97706;
+  --danger: #dc2626;
+  --shadow: 0 10px 25px -5px rgba(44, 30, 22, 0.08);
+  --radius: 14px;
+  --transition: 0.25s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #14100e;
+  --surface: #1f1916;
+  --surface-alt: #2b231f;
+  --text: #f5efe6;
+  --text-muted: #b8a99a;
+  --border: #362c27;
+  --primary: #d97706;
+  --primary-hover: #f59e0b;
+  --primary-soft: rgba(217, 119, 6, 0.18);
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color var(--transition);
+}
+
+.icon-btn:hover {
+  background-color: var(--primary-soft);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+.hero {
+  padding: 56px 0 40px;
+}
+
+.hero-box {
+  background: linear-gradient(135deg, var(--surface), var(--surface-alt));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  transition: background-color var(--transition), transform 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+
+section {
+  padding: 44px 0;
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  min-height: 40px;
+}
+
+.filter-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.menu-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.menu-emoji {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.menu-cat {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.menu-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.menu-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.price {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.add-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-height: 36px;
+}
+
+.add-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+
+.cart-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  position: sticky;
+  top: 84px;
+  box-shadow: var(--shadow);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cart-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 20px 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.cart-item-info h4 {
+  font-size: 0.92rem;
+}
+
+.cart-item-info span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  font-weight: 700;
+}
+
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+
+.summary-row.total {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 420px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #2c1e16;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 120;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 860px) {
+  .hero-box,
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-box {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    gap: 12px;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo">
+        <span>☕</span>
+        <span>Kopi Senja</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#keranjang">Keranjang</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema">🌙</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <span class="badge">Roastery Lokal • Jakarta Selatan</span>
+            <h1>Nikmati Seduhan Kopi Nusantara Setiap Hari.</h1>
+            <a href="#menu" class="btn btn-primary">Lihat Daftar Menu ↓</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Biji Kopi Lokal</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">6 Menu</div>
+              <div class="stat-label">Pilihan Harian</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">08:00</div>
+              <div class="stat-label">Buka Setiap Hari</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">4.9 ★</div>
+              <div class="stat-label">Rating Pelanggan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-header">
+          <h2>Daftar Menu &amp; Pemesanan</h2>
+          </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" type="button" data-category="Semua">Semua</button>
+          <button class="filter-btn" type="button" data-category="Kopi Susu">Kopi Susu</button>
+          <button class="filter-btn" type="button" data-category="Manual Brew">Manual Brew</button>
+          <button class="filter-btn" type="button" data-category="Camilan">Camilan</button>
+        </div>
+
+        <div class="shop-layout">
+          <div class="menu-grid" id="menuGrid"></div>
+
+          <aside class="cart-box" id="keranjang" aria-label="Keranjang belanja">
+            <div class="cart-header">
+              <h3>Keranjang</h3>
+              <span class="badge" id="cartBadge" style="margin-bottom: 0;">0 item</span>
+            </div>
+
+            <div class="cart-items" id="cartItems"></div>
+
+            <div class="cart-summary">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>PPN (10%)</span>
+                <span id="tax">Rp 0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="total">Rp 0</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="checkoutBtn" type="button" style="width: 100%;">
+              Pesan Sekarang
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Kopi Senja.
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-bottom: 10px;">Pesanan Diterima! ☕</h3>
+      <p id="orderSummaryText" style="color: var(--text-muted); margin-bottom: 20px;"></p>
+      <button class="btn btn-primary" id="closeModalBtn" type="button" style="width: 100%;">Selesai</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+
+const menuItems = [
+  {
+    id: 1,
+    name: "Es Kopi Susu Gula Aren",
+    category: "Kopi Susu",
+    price: 22000,
+    emoji: "🧋",
+    desc: "Espresso robusta-arabika dipadu susu segar dan gula aren organik."
+  },
+  {
+    id: 2,
+    name: "Caramel Macchiato",
+    category: "Kopi Susu",
+    price: 28000,
+    emoji: "☕",
+    desc: "Susu hangat berbusa lembut dengan espresso dan saus karamel."
+  },
+  {
+    id: 3,
+    name: "V60 Aceh Gayo",
+    category: "Manual Brew",
+    price: 26000,
+    emoji: "🫖",
+    desc: "Seduhan manual dengan aroma cokelat, rempah, dan rasa bersih."
+  },
+  {
+    id: 4,
+    name: "Japanese Iced Coffee",
+    category: "Manual Brew",
+    price: 27000,
+    emoji: "🧊",
+    desc: "Seduhan kopi dingin menyegarkan dengan karakter buah tropis."
+  },
+  {
+    id: 5,
+    name: "Croissant Mentega",
+    category: "Camilan",
+    price: 20000,
+    emoji: "🥐",
+    desc: "Pastri renyah berlapis mentega Prancis, cocok menemani kopi."
+  },
+  {
+    id: 6,
+    name: "Pisang Bakar Cokelat Keju",
+    category: "Camilan",
+    price: 18000,
+    emoji: "🍌",
+    desc: "Pisang kepok panggang hangat dengan taburan cokelat dan keju."
+  }
+];
+
+let activeCategory = "Semua";
+const cart = new Map();
+
+const themeToggle = document.getElementById("themeToggle");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const filterBar = document.getElementById("filterBar");
+const menuGrid = document.getElementById("menuGrid");
+const cartItemsEl = document.getElementById("cartItems");
+const cartBadgeEl = document.getElementById("cartBadge");
+const subtotalEl = document.getElementById("subtotal");
+const taxEl = document.getElementById("tax");
+const totalEl = document.getElementById("total");
+const checkoutBtn = document.getElementById("checkoutBtn");
+const orderModal = document.getElementById("orderModal");
+const orderSummaryText = document.getElementById("orderSummaryText");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const toast = document.getElementById("toast");
+
+let toastTimer = null;
+
+
+function formatRupiah(amount) {
+  return "Rp " + amount.toLocaleString("id-ID");
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  try {
+    localStorage.setItem("kopisenja_theme", theme);
+  } catch (e) {
+    
+  }
+}
+
+function initTheme() {
+  let saved = "light";
+  try {
+    saved = localStorage.getItem("kopisenja_theme") || "light";
+  } catch (e) {
+    saved = "light";
+  }
+  applyTheme(saved);
+}
+
+
+function renderMenu() {
+  const filtered = activeCategory === "Semua"
+    ? menuItems
+    : menuItems.filter((item) => item.category === activeCategory);
+
+  menuGrid.innerHTML = "";
+
+  filtered.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "menu-card";
+    card.innerHTML = `
+      <div>
+        <div class="menu-emoji">${item.emoji}</div>
+        <div class="menu-cat">${item.category}</div>
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+      </div>
+      <div class="menu-footer">
+        <span class="price">${formatRupiah(item.price)}</span>
+        <button class="add-btn" type="button" data-add-id="${item.id}">+ Tambah</button>
+      </div>
+    `;
+    menuGrid.appendChild(card);
+  });
+}
+
+function renderCart() {
+  cartItemsEl.innerHTML = "";
+
+  if (cart.size === 0) {
+    cartItemsEl.innerHTML = '<div class="cart-empty">Keranjang masih kosong. Pilih menu di sebelah kiri.</div>';
+    cartBadgeEl.textContent = "0 item";
+    subtotalEl.textContent = "Rp 0";
+    taxEl.textContent = "Rp 0";
+    totalEl.textContent = "Rp 0";
+    checkoutBtn.disabled = true;
+    checkoutBtn.style.opacity = "0.55";
+    return;
+  }
+
+  let totalQty = 0;
+  let subtotal = 0;
+
+  cart.forEach((qty, id) => {
+    const item = menuItems.find((m) => m.id === id);
+    if (!item) return;
+
+    totalQty += qty;
+    subtotal += item.price * qty;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    row.innerHTML = `
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <span>${formatRupiah(item.price)} × ${qty}</span>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" type="button" data-dec-id="${item.id}" aria-label="Kurangi jumlah">−</button>
+        <span>${qty}</span>
+        <button class="qty-btn" type="button" data-inc-id="${item.id}" aria-label="Tambah jumlah">+</button>
+      </div>
+    `;
+    cartItemsEl.appendChild(row);
+  });
+
+  const tax = Math.round(subtotal * 0.1);
+  const total = subtotal + tax;
+
+  cartBadgeEl.textContent = `${totalQty} item`;
+  subtotalEl.textContent = formatRupiah(subtotal);
+  taxEl.textContent = formatRupiah(tax);
+  totalEl.textContent = formatRupiah(total);
+  checkoutBtn.disabled = false;
+  checkoutBtn.style.opacity = "1";
+}
+
+
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  const next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.addEventListener("click", (e) => {
+  if (e.target.tagName === "A") {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+filterBar.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-category]");
+  if (!btn) return;
+  activeCategory = btn.getAttribute("data-category");
+
+  filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+    b.classList.toggle("active", b === btn);
+  });
+  renderMenu();
+});
+
+menuGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-add-id]");
+  if (!btn) return;
+  const id = Number(btn.getAttribute("data-add-id"));
+  const item = menuItems.find((m) => m.id === id);
+  if (!item) return;
+
+  cart.set(id, (cart.get(id) || 0) + 1);
+  renderCart();
+  showToast(`${item.name} ditambahkan ke keranjang`);
+});
+
+cartItemsEl.addEventListener("click", (e) => {
+  const incBtn = e.target.closest("[data-inc-id]");
+  if (incBtn) {
+    const id = Number(incBtn.getAttribute("data-inc-id"));
+    cart.set(id, (cart.get(id) || 0) + 1);
+    renderCart();
+    return;
+  }
+
+  const decBtn = e.target.closest("[data-dec-id]");
+  if (decBtn) {
+    const id = Number(decBtn.getAttribute("data-dec-id"));
+    const nextQty = (cart.get(id) || 0) - 1;
+    if (nextQty <= 0) {
+      cart.delete(id);
+    } else {
+      cart.set(id, nextQty);
+    }
+    renderCart();
+  }
+});
+
+checkoutBtn.addEventListener("click", () => {
+  if (cart.size === 0) return;
+  orderSummaryText.textContent = `Pesanan Anda (${cartBadgeEl.textContent}) dengan total ${totalEl.textContent} sedang disiapkan oleh barista kami.`;
+  orderModal.classList.add("open");
+  cart.clear();
+  renderCart();
+});
+
+closeModalBtn.addEventListener("click", () => {
+  orderModal.classList.remove("open");
+  showToast("Terima kasih sudah memesan di Kopi Senja!");
+});
+
+orderModal.addEventListener("click", (e) => {
+  if (e.target === orderModal) {
+    orderModal.classList.remove("open");
+  }
+});
+
+
+initTheme();
+renderMenu();
+renderCart();
+
+  </script>
+</body>
+</html>
